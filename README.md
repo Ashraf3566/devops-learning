@@ -12,12 +12,18 @@ I'm a Senior Cybersecurity Analyst moving into Cloud and DevOps, with a security
 
 ## Modules
 
-| Module | Folder | Status |
-|---|---|---|
-| Linux fundamentals (OverTheWire Bandit + Sadservers) | [`linux/`](linux/) | In progress |
-| Git and version control | `git/` | Next |
-| CI/CD | `cicd/` | Coming soon |
-| Kubernetes | `kubernetes/` | Coming soon |
+| # | Module | Folder | Status |
+|---|---|---|---|
+| 1 | Linux Fundamentals (OverTheWire Bandit + Sadservers) | [`linux/`](linux/) | 🔄 In progress |
+| 2 | Scripting with Bash | `bash/` | ⏭️ Next |
+| 3 | Git | `git/` | ⬜ Planned |
+| 4 | Networking: How the Internet Works | `networking/` | ⬜ Planned |
+| 5 | Containers and Docker | `docker/` | ⬜ Planned |
+| 6 | AWS | `aws/` | ⬜ Planned |
+| 7 | Terraform and Infrastructure as Code | `terraform/` | ⬜ Planned |
+| 8 | CI/CD | `cicd/` | ⬜ Planned |
+| 9 | Kubernetes: Container Orchestration | `kubernetes/` | ⬜ Planned |
+| ➕ | Projects: real-world builds after each module | `projects/` | ⬜ Planned |
 
 ## Repo structure
 
