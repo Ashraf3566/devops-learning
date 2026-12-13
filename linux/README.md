@@ -19,9 +19,12 @@ Quiz result: 28/30.
 
 ## Sections
 
+- **[Concepts](notes/concepts.md)**: how Linux works, in my own words: shell, file system, root and sudo, permissions, streams
+- **[Hands-on labs](labs/README.md)**: exercises I ran on my own VM: users, groups, permissions, redirection, environment variables
+- **[Scripts](scripts/)**: small Bash scripts I've written
 - **[Bandit levels](bandit/README.md)**: the commands I used and my approach for each level
-- **[Screenshots](bandit/screenshots/)**: proof of level completions
 - **[Command notes](notes/linux-commands.md)**: a quick reference for the commands I've learned
+- **[Interview questions](notes/interview-questions.md)**: common Linux interview questions, answered in my own words
 - **[Debugging notes](notes/debugging.md)**: problems I hit and how I solved them
 
 ## Connecting to Bandit

@@ -31,11 +31,14 @@ I'm a Senior Cybersecurity Analyst moving into Cloud and DevOps, with a security
 devops-learning/
 ├── README.md
 └── linux/
-    ├── README.md
+    ├── README.md                  # Topics covered and section index
     ├── bandit/
-    │   ├── README.md          # Level-by-level commands and approach
-    │   └── screenshots/       # Proof of level completions
+    │   └── README.md              # Level-by-level commands and approach
+    ├── labs/                      # Hands-on exercises on my own VM
+    ├── scripts/                   # Bash scripts I've written
     └── notes/
-        ├── linux-commands.md  # Command reference
-        └── debugging.md       # Problems hit and how I fixed them
+        ├── concepts.md            # How Linux works, in my own words
+        ├── linux-commands.md      # Command reference
+        ├── interview-questions.md # Common questions, my answers
+        └── debugging.md           # Problems hit and how I fixed them
 ```
