@@ -1,6 +1,6 @@
 # Linux
 
-Linux fundamentals, learned through the CoderCo DevOps bootcamp and practised through the [OverTheWire Bandit](https://overthewire.org/wargames/bandit/) wargame.
+Linux fundamentals, learned and practised through the [OverTheWire Bandit](https://overthewire.org/wargames/bandit/) wargame.
 
 ## Topics covered (CoderCo, videos 10–49)
 
