@@ -2,11 +2,21 @@
 
 My DevOps learning portfolio: hands-on work, notes and evidence as I progress through each module.
 
+## About me
+
+I'm a Senior Cybersecurity Analyst moving into Cloud and DevOps, with a security-first mindset. This repo documents what I learn, how I solved each problem, and the mistakes I made along the way.
+
+## Current progress
+
+- **CoderCo DevOps bootcamp:** Linux videos 10–49 complete (quiz: 28/30)
+- **OverTheWire Bandit:** levels 0–9 complete, working on level 10 → 11
+
 ## Modules
 
 | Module | Folder | Status |
 |---|---|---|
-| Linux fundamentals (OverTheWire Bandit) | [`linux/`](linux/) | In progress |
+| Linux fundamentals (CoderCo + OverTheWire Bandit) | [`linux/`](linux/) | In progress |
+| Git and version control | `git/` | Next |
 | CI/CD | `cicd/` | Coming soon |
 | Kubernetes | `kubernetes/` | Coming soon |
 

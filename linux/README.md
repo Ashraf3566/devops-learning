@@ -1,6 +1,21 @@
 # Linux
 
-Linux fundamentals, practised through the [OverTheWire Bandit](https://overthewire.org/wargames/bandit/) wargame.
+Linux fundamentals, learned through the CoderCo DevOps bootcamp and practised through the [OverTheWire Bandit](https://overthewire.org/wargames/bandit/) wargame.
+
+## Topics covered (CoderCo, videos 10–49)
+
+| Area | Topics |
+|---|---|
+| Terminal and shell | Terminal vs shell, commands, `man` pages, programs and binaries, bash vs zsh, changing the default shell |
+| File system | Linux directory layout, navigating (`ls`, `pwd`, `cd`), files with spaces in their names |
+| Files and folders | `touch`, `echo`, `cat`, `head`, `tail`, `cp`, `mv`, `rm`, `mkdir`, `rmdir`, `rm -r` |
+| Editing | Vim modes and navigation |
+| Users and access | `sudo`, the root user, users, groups |
+| Permissions | Read/write/execute, octal and symbolic notation, `chmod`, `chown` |
+| Streams | Standard input, output and error, redirection |
+| Environment | Environment variables, `PATH`, aliases |
+
+Quiz result: 28/30.
 
 ## Sections
 
