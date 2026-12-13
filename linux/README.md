@@ -2,7 +2,7 @@
 
 Linux fundamentals, learned and practised through the [OverTheWire Bandit](https://overthewire.org/wargames/bandit/) wargame.
 
-## Topics covered (CoderCo, videos 10–49)
+## Topics covered
 
 | Area | Topics |
 |---|---|
