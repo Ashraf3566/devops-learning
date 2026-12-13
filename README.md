@@ -8,7 +8,6 @@ I'm a Senior Cybersecurity Analyst moving into Cloud and DevOps, with a security
 
 ## Current progress
 
-- **CoderCo DevOps bootcamp:** Linux videos 10–49 complete (quiz: 28/30)
 - **OverTheWire Bandit:** levels 0–9 complete, working on level 10 → 11
 
 ## Modules
