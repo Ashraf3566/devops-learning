@@ -14,7 +14,7 @@ I'm a Senior Cybersecurity Analyst moving into Cloud and DevOps, with a security
 
 | Module | Folder | Status |
 |---|---|---|
-| Linux fundamentals (CoderCo + OverTheWire Bandit) | [`linux/`](linux/) | In progress |
+| Linux fundamentals (OverTheWire Bandit + Sadservers) | [`linux/`](linux/) | In progress |
 | Git and version control | `git/` | Next |
 | CI/CD | `cicd/` | Coming soon |
 | Kubernetes | `kubernetes/` | Coming soon |
