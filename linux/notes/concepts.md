@@ -116,3 +116,75 @@ Environment variables are dynamic values that affect how processes behave: user 
 ## Aliases
 
 Aliases are shortcuts for long commands. Like variables, they only last for the current session unless I add them to my shell's config file (`~/.zshrc` for zsh).
+
+## Text files vs binary files
+
+Every file is stored as 1s and 0s. A **bit** is one 1 or 0, and a **byte** is 8 bits, which holds a number from 0 to 255.
+
+The difference is whether those bytes map to readable characters:
+
+- **Text file:** every byte matches a readable character in an agreed table (ASCII, now part of UTF-8). For example, byte 72 is `H` and byte 61 is `=`.
+- **Binary file:** some bytes don't match any readable character. Programs, images and compressed files are binary.
+
+**A filename is only a label.** Linux doesn't check extensions. A file called `data.txt` can contain binary data, like a jar labelled "sugar" with salt inside. To find out what's really in a file, look at its contents:
+
+```bash
+file data.txt              # "ASCII text" or "data" (= unrecognised binary)
+head -c 32 data.txt | xxd  # show the raw bytes; unreadable ones appear as dots
+```
+
+I learned this in Bandit 9 → 10, where `data.txt` turned out to be binary.
+
+## Exit codes
+
+Every command leaves behind a number when it finishes, called its **exit code**:
+
+- `0` means success
+- anything else means something went wrong
+
+```bash
+ls /etc
+echo $?        # 0
+ls /nonexistent
+echo $?        # 2
+```
+
+`$?` holds the exit code of the last command. Scripts use exit codes to decide what to do next. VS Code's terminal shows them as coloured dots next to each prompt: blue for 0, red for anything else.
+
+## The terminal window vs the shell inside it
+
+A terminal app is just a window (a **terminal emulator**). It starts a shell process and passes my typing to it. Ubuntu's Terminal app and VS Code's terminal panel are both terminal emulators, and each one starts **its own copy** of bash.
+
+| | Shared between the two windows? |
+|---|---|
+| Files, my user, installed programs | Yes, it's the same machine |
+| Variables I set, current folder (`cd`) | No, each bash has its own memory |
+
+To prove they're separate processes:
+
+```bash
+echo $$          # the process ID (PID) of the current shell: different in each window
+pstree -s $$     # the chain of parent processes: code → bash, or gnome-terminal → bash
+```
+
+`$SHELL` is my **default** shell (from `/etc/passwd`). `$0` is the shell **actually running** right now. They're usually the same, but not always.
+
+What matters isn't the window but **which machine the shell runs on**. VS Code inside my Ubuntu VM gives me Ubuntu's bash. VS Code on Windows gives me PowerShell.
+
+## `find` vs `grep`
+
+| | `find` | `grep` |
+|---|---|---|
+| Searches | File details: name, size, type, owner, permissions | The text **inside** files |
+| Opens the files? | No | Yes, line by line |
+| Returns | Paths | Matching lines |
+| Pattern style | Wildcards: `*` means "anything" | Regular expressions: `.*` means "anything" |
+| Subfolders | Yes, by default | Only with `-r` |
+
+How to choose: if I know something about the **file**, use `find`. If I know something about the **text inside it**, use `grep`. Bandit 5 → 6 and 6 → 7 were `find` jobs; 7 → 8 and 9 → 10 were `grep` jobs.
+
+They can be combined. This lists the `.conf` files that mention "Port":
+
+```bash
+find /etc -name "*.conf" -exec grep -l "Port" {} \;
+```

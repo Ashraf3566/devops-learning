@@ -195,9 +195,20 @@ sort data.txt | uniq -u
 
 **Commands used:**
 ```bash
+file data.txt              # reports "data": the file is binary, despite its .txt name
+grep -a "====" data.txt    # -a treats the binary file as text
+```
+
+Another way that gives cleaner output:
+```bash
 strings data.txt | grep "=="
 ```
 
-**Approach:** `cat` would print binary junk. `strings` pulls out only the readable text, and `grep` filters that down to the lines with `==`.
+**Approach:**
+1. `grep "=" data.txt` only printed `binary file matches`. grep had found something but wouldn't print it.
+2. `file data.txt` said `data`, which proved the file was binary. The `.txt` in its name is just a label.
+3. I searched grep's help with `grep --help | grep -i binary` and found `-a` (`--text`). `-I` was a trap: it treats binary files as having no match, so it printed nothing.
+4. A single `=` matched lots of random bytes. Several `=` in a row matched only the lines the goal described.
+5. Two lines came back, one readable and one junk. The goal says the password is human-readable, so it's the readable one.
 
-**What I learned:** `strings` is useful for looking inside binary files. In security work, it's a quick first look at unknown programs.
+**What I learned:** In Linux, the file extension doesn't decide what's inside. Check with `file`. Read option descriptions in the help or man page instead of guessing letters. `strings` is also useful for looking inside binary files: in security work, it's a quick first look at unknown programs.
