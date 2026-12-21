@@ -160,3 +160,79 @@ Aliases also disappear when the terminal closes. Put them in `~/.zshrc` to keep 
 | `u` | Undo |
 | `/word` | Search for `word` (`n` for the next match) |
 | `gg` / `G` | Jump to the first / last line |
+
+Search with `/` from normal mode (press `Esc` first). In insert mode, `/word` just types the text into the file.
+
+## Finding files: `find`
+
+| Command | What it does |
+|---|---|
+| `find . -name "file.txt"` | Find by exact name, from the current folder down |
+| `find / -iname "data*" 2>/dev/null` | Name starting with "data", any case, whole system, errors hidden |
+| `find . -type f -size 1033c` | Files of exactly 1033 bytes (`c` = bytes) |
+| `find . -type f ! -executable` | Files that are **not** executable (`!` = not) |
+| `find / -user bandit7 -group bandit6` | Files with a given owner and group |
+| `find /var/log -mtime -1` | Changed in the last day |
+
+Always quote the pattern in `-name "*.log"`. Without quotes, the shell expands `*` itself before `find` sees it.
+
+## Searching inside files: `grep`
+
+| Command | What it does |
+|---|---|
+| `grep "word" file` | Lines containing `word` |
+| `grep -i "word" file` | Ignore upper/lower case |
+| `grep -n "word" file` | Show line numbers |
+| `grep -c "word" file` | Count matching lines |
+| `grep -w "word" file` | Whole word only (`cat` won't match `category`) |
+| `grep -v "word" file` | Lines that **don't** match |
+| `grep -rn "word" .` | Search every file under the current folder |
+| `grep -a "word" file` | Treat a binary file as text, so matching lines are printed |
+| `grep -I "word" file` | Treat binary files as having no match (skips them) |
+| `grep -q "word" file` | Print nothing; only set the exit code (0 = found) |
+
+If grep says `binary file matches`, it found a match but won't print it, because the file isn't plain text. Use `grep -a`, or `strings file | grep "word"`.
+
+To find the right option, search grep's own help:
+
+```bash
+grep --help | grep -i binary
+```
+
+## Processes and jobs
+
+| Command | What it does |
+|---|---|
+| `ps aux` | Snapshot of every running process |
+| `pgrep nginx` | PIDs of processes called `nginx` |
+| `top` / `htop` | Live view of processes (`q` to quit) |
+| `sleep 100 &` | Starts a command in the background |
+| `jobs` | Lists this terminal's jobs and whether they're Running or Stopped |
+| `Ctrl+Z` | **Pauses** (stops) the foreground job. It doesn't move it to the background |
+| `bg %1` | Resumes paused job 1 in the background |
+| `fg %1` | Brings job 1 back to the foreground |
+| `kill <PID>` | Asks a process to stop cleanly (SIGTERM) |
+| `kill -9 <PID>` | Forces it to stop (SIGKILL). Last resort: no chance to clean up |
+| `killall sleep` | Stops **every** process called `sleep` that I own |
+
+`ps aux | grep nginx` also matches the `grep` command itself, so it can show a result even when nginx isn't running. `pgrep nginx` or `systemctl status nginx` are more reliable.
+
+## Text processing
+
+| Command | What it does |
+|---|---|
+| `awk -F: '{print $1, $6}' /etc/passwd` | Print columns 1 and 6, split on `:` (username and home folder) |
+| `ps aux \| awk '{print $1, $11}'` | Print the user and command columns |
+| `sed 's/old/new/g' file` | Replace every `old` with `new` (prints the result) |
+| `sed -n '10,20p' file` | Print lines 10 to 20 |
+| `sort file \| uniq -u` | Lines that appear only once (`uniq` needs sorted input) |
+| `sort file \| uniq -c \| sort -rn` | Count each line, most common first |
+| `head -n 10 file \| tail -n 5` | Lines 6 to 10 |
+
+`awk` and `grep` can read a file directly, so `cat file | awk ...` isn't needed.
+
+SOC example, counting failed SSH logins:
+
+```bash
+grep -c "Failed password" /var/log/auth.log
+```
