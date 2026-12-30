@@ -12,15 +12,21 @@ function_name() {
 }
 ```
 
-![Function script: hello_world and greet_person](images/functions.png)
+![Structure of a function](images/functions/structure.png)
+
+### Hello world example
 
 In the hello world example, calling the `hello_world` function outputs the greeting.
+
+![The hello_world function](images/functions/hello-world.png)
 
 ### Functions with parameters
 
 Functions also accept parameters, which allows us to pass data to them and makes them more flexible.
 
 In `greet_person`, a local variable called `name` is created, and a parameter is passed to it using `$1`.
+
+![The greet_person function](images/functions/greet-person.png)
 
 ## Summary
 
