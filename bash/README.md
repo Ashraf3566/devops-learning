@@ -15,6 +15,14 @@ Notes and scripts from the Bash module of my DevOps learning.
 - [X] Reading files
 - [X] Exit codes and error handling
 
+## Notes
+
+- [Introduction](Introduction.md): shebang, comments, running scripts
+- [Variables and parameters](Variables-and-Parameters.md): variables, parameters, arithmetic
+- [Conditionals](Conditionals.md): `if`, `elif`, `else`, nested `if`
+- [Loops and flow control](Loops-and-Flow-Control.md): `for`, `while`, `break`, `continue`
+- [Functions and inputs](Functions-and-Inputs.md): defining and calling functions
+
 ## Scripts
 
 | Script | What it does | Concepts used |
